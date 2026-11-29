@@ -1,3 +1,3 @@
 # strspc-gate-src
 
-Ruleset workflow source for the strspc-gate e2e testbed. Synced from SteerSpec/.github@1a0377173f7adbf3a32e4a0ecb54937b71f8b5fb.
+Ruleset workflow source for the strspc-gate e2e testbed. Synced from SteerSpec/.github@3c6c37579e41f38f6ca118e0bd06a613fb460776.
