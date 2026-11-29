@@ -107,7 +107,7 @@ jobs:
   rules:
     needs: config
     if: github.repository != 'SteerSpec/.github' && vars.STRSPC_LINT != 'false'
-    uses: SteerSpec/.github/.github/workflows/strspc-lint.yml@1bd749add35845c33fb3c11fd4870355c39f8e4c
+    uses: SteerSpec/.github/.github/workflows/strspc-lint.yml@1a0377173f7adbf3a32e4a0ecb54937b71f8b5fb
     permissions:
       contents: read
       pull-requests: read
@@ -133,7 +133,7 @@ jobs:
     if: >-
       github.repository != 'SteerSpec/.github'
       && (vars.STRSPC_CHECK != 'false' || vars.STRSPC_REFS == 'true')
-    uses: SteerSpec/.github/.github/workflows/strspc-check.yml@1bd749add35845c33fb3c11fd4870355c39f8e4c
+    uses: SteerSpec/.github/.github/workflows/strspc-check.yml@1a0377173f7adbf3a32e4a0ecb54937b71f8b5fb
     permissions:
       contents: read
       pull-requests: read
