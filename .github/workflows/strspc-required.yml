@@ -57,9 +57,10 @@ name: strspc required
 # The check job reads .strspc/config.yaml, and the local rule sources and
 # local realm dependencies it names, from the PR's base, so the PR can't point
 # strspc check or the citation check at empty rule sources, drop dependencies
-# or clear fail_on. The realm (STRSPC_RULES_PATH) stays the PR's copy, since
-# the rules job lints and diffs it: a rule the PR adds is checked, and can be
-# cited, in that PR. With STRSPC_LINT='false' nothing vouches for the realm,
+# or clear fail_on. The realm's rule files (STRSPC_RULES_PATH) stay the PR's
+# copy, since the rules job lints and diffs them: a rule the PR adds is
+# checked, and can be cited, in that PR. Its realm.json manifests come from the
+# base, so a dependency bump applies from the next PR. With STRSPC_LINT='false' nothing vouches for the realm,
 # so it comes from the base too. A change to the config or to the other
 # sources applies from the next PR. A base with no config fails the check job.
 #
@@ -107,7 +108,7 @@ jobs:
   rules:
     needs: config
     if: github.repository != 'SteerSpec/.github' && vars.STRSPC_LINT != 'false'
-    uses: SteerSpec/.github/.github/workflows/strspc-lint.yml@3c6c37579e41f38f6ca118e0bd06a613fb460776
+    uses: SteerSpec/.github/.github/workflows/strspc-lint.yml@6f7cc97a76e57c15239fd1adcf659d3f02e35195
     permissions:
       contents: read
       pull-requests: read
@@ -133,7 +134,7 @@ jobs:
     if: >-
       github.repository != 'SteerSpec/.github'
       && (vars.STRSPC_CHECK != 'false' || vars.STRSPC_REFS == 'true')
-    uses: SteerSpec/.github/.github/workflows/strspc-check.yml@3c6c37579e41f38f6ca118e0bd06a613fb460776
+    uses: SteerSpec/.github/.github/workflows/strspc-check.yml@6f7cc97a76e57c15239fd1adcf659d3f02e35195
     permissions:
       contents: read
       pull-requests: read
