@@ -121,7 +121,7 @@ jobs:
   rules:
     needs: config
     if: vars.STRSPC_LINT != 'false'
-    uses: SteerSpec/.github/.github/workflows/strspc-lint.yml@d0d7c905778d1e50a2ac0bf4b9bb4750c7d2e9db
+    uses: SteerSpec/.github/.github/workflows/strspc-lint.yml@744f7bf47c3ba1a2b9de172e8741d5a346fbbe60
     permissions:
       contents: read
       pull-requests: read
@@ -145,7 +145,7 @@ jobs:
   check:
     needs: config
     if: vars.STRSPC_CHECK != 'false' || vars.STRSPC_REFS == 'true'
-    uses: SteerSpec/.github/.github/workflows/strspc-check.yml@d0d7c905778d1e50a2ac0bf4b9bb4750c7d2e9db
+    uses: SteerSpec/.github/.github/workflows/strspc-check.yml@744f7bf47c3ba1a2b9de172e8741d5a346fbbe60
     permissions:
       contents: read
       pull-requests: read
